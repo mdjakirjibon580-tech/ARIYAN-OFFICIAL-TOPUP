@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - Orders</title>
+<style>body{font-family:Arial;background:#0a1020;color:#eee;padding:14px}input,button{padding:12px;font-size:16px}pre{background:#111a30;padding:12px;border-radius:8px;white-space:pre-wrap}</style>
+<h2>অর্ডার তালিকা</h2>
+<input id="k" type="password" placeholder="Admin পাসওয়ার্ড"> <button id="b">দেখুন</button>
+<div id="out"></div>
+<script>
+const out=document.getElementById("out");
+document.getElementById("b").onclick=async()=>{
+ out.textContent="লোড হচ্ছে...";
+ try{
+  const r=await fetch("/api/orders",{method:"POST",body:JSON.stringify({key:document.getElementById("k").value})});
+  const j=await r.json();
+  if(!r.ok){out.textContent=j.error;return;}
+  out.textContent=j.length?"":"এখনো কোনো অর্ডার নেই।";
+  for(const o of j){const p=document.createElement("pre");p.textContent=Object.entries(o).map(([a,b])=>a+": "+b).join("\n");out.append(p);}
+ }catch(e){out.textContent="সংযোগ হয়নি।";}
+};
+</script>
